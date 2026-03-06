@@ -1,0 +1,17 @@
+class Loggrep < Formula
+  desc "A smarter log parser with color-coded severity, time filtering, regex matching, and stats"
+  homepage "https://github.com/dyascj/loggrep-cli"
+  url "https://github.com/dyascj/loggrep-cli/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "f54e05dbd078c277b3ea640c0902d46b04529812cd634092034790a3e8e712e8"
+  license "MIT"
+
+  depends_on "rust" => :build
+
+  def install
+    system "cargo", "install", *std_cargo_args
+  end
+
+  test do
+    assert_match "loggrep", shell_output("#{bin}/loggrep --version")
+  end
+end
